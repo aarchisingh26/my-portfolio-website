@@ -13,7 +13,7 @@ function hasPublicFile(src) {
 }
 
 function CompanyMark({ job }) {
-  const tile = "relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line";
+  const tile = "relative flex h-9 min-w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line";
   if (job.logo && hasPublicFile(job.logo.src)) {
     const { src, size, crop } = job.logo;
     const k = crop?.scale ?? 34 / size;
@@ -34,7 +34,7 @@ function CompanyMark({ job }) {
       />
     );
     return (
-      <span aria-hidden="true" className={`${tile} bg-white`}>
+      <span aria-hidden="true" className={`${tile} bg-white px-2`}>
         {crop ? (
           <span className="relative block overflow-hidden" style={{ width: crop.w * k, height: crop.h * k }}>
             {image}
@@ -62,7 +62,7 @@ export default function Experience() {
       <ol className="border-t border-line">
         {experience.map((job, i) => (
           <Reveal as="li" key={`${job.company}-${job.dates}`} delay={i * 60} className="border-b border-line py-7">
-            <article className="group/job grid grid-cols-[2.25rem_1fr] gap-x-4 sm:grid-cols-[2.25rem_1fr_auto] sm:gap-x-5">
+            <article className="group/job grid grid-cols-[auto_1fr] gap-x-4 sm:grid-cols-[auto_1fr_auto] sm:gap-x-5">
               <CompanyMark job={job} />
 
               <div className="min-w-0">
