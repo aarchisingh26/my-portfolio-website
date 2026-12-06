@@ -1,25 +1,7 @@
 import { FaJava } from "react-icons/fa6";
-import {
-  SiCplusplus,
-  SiDatadog,
-  SiDocker,
-  SiFastapi,
-  SiFlask,
-  SiGo,
-  SiGooglecloud,
-  SiKubernetes,
-  SiLinux,
-  SiMongodb,
-  SiMysql,
-  SiNodedotjs,
-  SiOracle,
-  SiPostgresql,
-  SiPython,
-  SiScikitlearn,
-  SiSwift,
-  SiTerraform,
-  SiTypescript,
-} from "react-icons/si";
+import { SiAmazonwebservices, SiC, SiCplusplus, SiDatadog, SiDocker, SiExpress, SiFastapi, SiFlask, SiGit, SiGnubash, SiGo, SiGooglecloud, SiJavascript, SiJson, SiKubernetes, SiLinux, SiMongodb, SiMysql, SiNodedotjs, SiNumpy, SiOracle, SiPandas, SiPostgresql, SiPostman, SiPython, SiReact, SiScikitlearn, SiSwift, SiTerraform, SiTypescript } from "react-icons/si";
+import { TbBrandPowershell, TbSql } from "react-icons/tb";
+import { VscAzure } from "react-icons/vsc";
 import { stack } from "@/lib/content";
 import Container from "./ui/Container";
 import Reveal from "./ui/Reveal";
@@ -27,25 +9,39 @@ import SectionHeader from "./ui/SectionHeader";
 
 const icons = {
   FaJava,
+  SiAmazonwebservices,
+  SiC,
   SiCplusplus,
   SiDatadog,
   SiDocker,
+  SiExpress,
   SiFastapi,
   SiFlask,
+  SiGit,
+  SiGnubash,
   SiGo,
   SiGooglecloud,
+  SiJavascript,
+  SiJson,
   SiKubernetes,
   SiLinux,
   SiMongodb,
   SiMysql,
   SiNodedotjs,
+  SiNumpy,
   SiOracle,
+  SiPandas,
   SiPostgresql,
+  SiPostman,
   SiPython,
+  SiReact,
   SiScikitlearn,
   SiSwift,
   SiTerraform,
   SiTypescript,
+  TbBrandPowershell,
+  TbSql,
+  VscAzure,
 };
 
 export default function Stack() {
@@ -60,7 +56,7 @@ export default function Stack() {
           <Reveal
             key={group.category}
             delay={i * 50}
-            className="grid gap-3 border-b border-line py-5 sm:grid-cols-[9.5rem_1fr] sm:gap-4"
+            className="grid gap-3 border-b border-line py-5 sm:grid-cols-[10.5rem_1fr] sm:gap-4"
           >
             <dt className="pt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary">
               {group.category}
