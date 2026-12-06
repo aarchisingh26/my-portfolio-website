@@ -1,338 +1,128 @@
-// "use client";
-
-// import { useEffect } from "react";
-
-// export default function Header() {
-//   useEffect(() => {
-//     const links = document.querySelectorAll(".nav-link");
-//     const sections = document.querySelectorAll("section");
-
-//     links.forEach(link => {
-//       link.addEventListener("click", event => {
-//         if (link.getAttribute("href").startsWith("#")) {
-//           event.preventDefault();
-//           const targetId = link.getAttribute("href").slice(1);
-//           const targetSection = document.getElementById(targetId);
-
-//           if (targetSection) {
-//             targetSection.scrollIntoView({
-//               behavior: "smooth",
-//               block: "start",
-//             });
-//           }
-//         }
-//       });
-//     });
-
-//     const handleScroll = () => {
-//       const scrollPosition = window.scrollY + 100;
-
-//       sections.forEach(section => {
-//         const sectionTop = section.offsetTop;
-//         const sectionHeight = section.offsetHeight;
-
-//         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-//           const id = section.getAttribute("id");
-
-//           links.forEach(link => {
-//             link.classList.remove("active");
-//             if (link.getAttribute("href") === `#${id}`) {
-//               link.classList.add("active");
-//             }
-//           });
-//         }
-//       });
-//     };
-
-//     window.addEventListener("scroll", handleScroll);
-
-//     return () => {
-//       window.removeEventListener("scroll", handleScroll);
-//     };
-//   }, []);
-
-//   //scroll top
-//   const scrollToTop = (event) => {
-//     event.preventDefault();
-//     window.scrollTo({
-//       top: 0,
-//       behavior: "smooth",
-//     });
-//   };
-
-//   return (
-//     <header className="poppins fixed top-0 w-full bg-white/40 backdrop-blur-md z-50 mx-auto">
-//       <div className="lg:ml-20 ml-7 py-7 flex justify-between items-center lg:text-md">
-
-//         <div className="text-2xl font-bold text-left">
-//           <a href="#" onClick={scrollToTop} className="lg:pr-10 pr-8 text-right">
-//           aarchisingh.
-//           </a>
-//         </div>
-
-//         <div className="flex justify-end w-3/4 font-medium">
-//           <a href="#about" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             About
-//           </a>
-//           <a href="#projects" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Projects
-//           </a>
-//           <a href="#experience" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Experience
-//           </a>
-//           <a href="#contact" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Contact
-//           </a>
-//         </div>
-//       </div>
-//     </header>
-//   );
-// }
-
-
-// "use client";
-
-// import { useState, useEffect } from "react";
-
-// export default function Header() {
-//   const [menuOpen, setMenuOpen] = useState(false);
-
-//   useEffect(() => {
-//     const links = document.querySelectorAll(".nav-link");
-//     const sections = document.querySelectorAll("section");
-
-//     links.forEach(link => {
-//       link.addEventListener("click", event => {
-//         if (link.getAttribute("href").startsWith("#")) {
-//           event.preventDefault();
-//           const targetId = link.getAttribute("href").slice(1);
-//           const targetSection = document.getElementById(targetId);
-
-//           if (targetSection) {
-//             targetSection.scrollIntoView({
-//               behavior: "smooth",
-//               block: "start",
-//             });
-//           }
-//         }
-//       });
-//     });
-
-//     const handleScroll = () => {
-//       const scrollPosition = window.scrollY + 100;
-
-//       sections.forEach(section => {
-//         const sectionTop = section.offsetTop;
-//         const sectionHeight = section.offsetHeight;
-
-//         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-//           const id = section.getAttribute("id");
-
-//           links.forEach(link => {
-//             link.classList.remove("active");
-//             if (link.getAttribute("href") === `#${id}`) {
-//               link.classList.add("active");
-//             }
-//           });
-//         }
-//       });
-//     };
-
-//     window.addEventListener("scroll", handleScroll);
-
-//     return () => {
-//       window.removeEventListener("scroll", handleScroll);
-//     };
-//   }, []);
-
-//   const scrollToTop = (event) => {
-//     event.preventDefault();
-//     window.scrollTo({
-//       top: 0,
-//       behavior: "smooth",
-//     });
-//   };
-
-//   return (
-//     <header className="poppins fixed top-0 w-full bg-white/40 backdrop-blur-md z-50 mx-auto">
-//       <div className="lg:ml-20 ml-7 py-7 flex justify-between items-center lg:text-md">
-
-//         <div className="text-2xl font-bold text-left">
-//           <a href="#" onClick={scrollToTop} className="lg:pr-10 pr-8 text-right">
-//             aarchisingh.
-//           </a>
-//         </div>
-
-//         <div className="lg:flex hidden justify-end w-3/4 font-medium">
-//           <a href="#about" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             About
-//           </a>
-//           <a href="#projects" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Projects
-//           </a>
-//           <a href="#experience" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Experience
-//           </a>
-//           <a href="#contact" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-//             Contact
-//           </a>
-//         </div>
-
-//         {/* Mobile menu button */}
-//         <button
-//           onClick={() => setMenuOpen(!menuOpen)}
-//           className="lg:hidden block text-2xl mr-5"
-//         >
-//           {menuOpen ? "✖" : "☰"}
-//         </button>
-//       </div>
-
-//       {/* Mobile navigation menu */}
-//       {menuOpen && (
-//         <div className="lg:hidden flex flex-col items-center font-medium bg-white/40 backdrop-blur-md p-4">
-//           <a href="#about" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2">
-//             About
-//           </a>
-//           <a href="#projects" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2">
-//             Projects
-//           </a>
-//           <a href="#experience" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2">
-//             Experience
-//           </a>
-//           <a href="#contact" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2">
-//             Contact
-//           </a>
-//         </div>
-//       )}
-//     </header>
-//   );
-// }
-
 "use client";
 
-import { useState, useEffect } from "react";
-import { TiThMenu } from "react-icons/ti";
-import { IoIosCloseCircle } from "react-icons/io";
+import { useEffect, useRef, useState } from "react";
+import { site } from "@/lib/content";
+import Container from "./ui/Container";
+import PillLink from "./ui/PillLink";
+import ThemeToggle from "./ThemeToggle";
+import { ArrowUpRight, Close, HalfCircle, MenuLines } from "./ui/Icons";
+
+const primaryLinks = [
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "GitHub", href: site.links.github, external: true },
+];
+
+const menuLinks = [
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Stack", href: "#stack" },
+  { label: "About", href: "#about" },
+  { label: "GitHub", href: site.links.github, external: true },
+  { label: "LinkedIn", href: site.links.linkedin, external: true },
+];
+
+function external(isExternal) {
+  return isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const buttonRef = useRef(null);
 
   useEffect(() => {
-    const links = document.querySelectorAll(".nav-link");
-    const sections = document.querySelectorAll("section");
-
-    links.forEach(link => {
-      link.addEventListener("click", event => {
-        if (link.getAttribute("href").startsWith("#")) {
-          event.preventDefault();
-          const targetId = link.getAttribute("href").slice(1);
-          const targetSection = document.getElementById(targetId);
-
-          if (targetSection) {
-            targetSection.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-            
-            setMenuOpen(false);
-          }
-        }
-      });
-    });
-
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
-
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-
-        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-          const id = section.getAttribute("id");
-
-          links.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href") === `#${id}`) {
-              link.classList.add("active");
-            }
-          });
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = (event) => {
-    event.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header className="poppins fixed top-0 w-full bg-white/40 backdrop-blur-md z-50 mx-auto">
-      <div className="lg:ml-20 ml-7 py-7 flex justify-between items-center lg:text-md">
-
-        <div className="text-2xl font-bold text-left">
-          <a href="#" onClick={scrollToTop} className="lg:pr-10 pr-8 text-right">
-            aarchisingh.
-          </a>
-        </div>
-
-        <div className="lg:flex hidden justify-end w-3/4 font-medium">
-          <a href="#about" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-            About
-          </a>
-          
-          <a href="#experience" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-            Experience
-          </a>
-
-
-          <a href="#projects" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-            Projects
-          </a>
-
-
-
-          <a href="#contact" className="lg:pr-10 pr-8 text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link">
-            Contact
-          </a>
-        </div>
-
-        
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden block text-2xl mr-5"
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-base ease-out ${
+        scrolled || open ? "bg-bg/85 shadow-[0_1px_0_rgb(var(--rgb-line))] backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
+      <Container className="flex h-16 items-center justify-between">
+        <a
+          href="#top"
+          className="group flex items-center gap-2 text-ink"
+          aria-label={`${site.name}, back to top`}
         >
-          {menuOpen ? <IoIosCloseCircle /> : <TiThMenu />}
-        </button>
-      </div>
+          <span className="font-serif text-[1.625rem] italic leading-none">{site.shortName}</span>
+          <HalfCircle className="h-3.5 w-3.5 transition-transform duration-base ease-out group-hover:rotate-180" />
+        </a>
 
-      {menuOpen && (
-        <div className="lg:hidden flex flex-col items-center font-medium bg-white/40 backdrop-blur-md p-4">
-          <a href="#about" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-          <a href="#projects" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2" onClick={() => setMenuOpen(false)}>
-            Projects
-          </a>
-          <a href="#experience" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2" onClick={() => setMenuOpen(false)}>
-            Experience
-          </a>
-          <a href="#contact" className="text-right cursor-pointer hover:underline hover:underline-offset-8 nav-link py-2" onClick={() => setMenuOpen(false)}>
+        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+          <ul className="hidden items-center gap-1 sm:flex">
+            {primaryLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  {...external(link.external)}
+                  className="group inline-flex items-center gap-0.5 rounded-full px-3 py-2 text-[14px] text-ink transition-colors duration-base ease-out hover:text-ink-secondary"
+                >
+                  {link.label}
+                  {link.external && <ArrowUpRight className="link-arrow h-2.5 w-2.5 text-ink-secondary" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <ThemeToggle />
+
+          <PillLink href="#contact" variant="solid" className="ml-0.5">
             Contact
-          </a>
-        </div>
-      )}
+          </PillLink>
+
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-base ease-out hover:bg-ink/5"
+          >
+            {open ? <Close /> : <MenuLines />}
+          </button>
+        </nav>
+      </Container>
+
+      <div
+        id="site-menu"
+        hidden={!open}
+        className="border-t border-line"
+      >
+        <Container as="ul" className="grid grid-cols-2 gap-x-6 py-4 sm:grid-cols-4">
+          {menuLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                {...external(link.external)}
+                onClick={() => setOpen(false)}
+                className="group flex min-h-11 items-center gap-1 text-[15px] text-ink transition-colors duration-base ease-out hover:text-ink-secondary"
+              >
+                {link.label}
+                {link.external && <ArrowUpRight className="link-arrow h-2.5 w-2.5 text-ink-secondary" />}
+              </a>
+            </li>
+          ))}
+        </Container>
+      </div>
     </header>
   );
 }
-
-

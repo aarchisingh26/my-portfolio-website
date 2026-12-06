@@ -1,168 +1,66 @@
-// "use client";
-
-// export default function Experience() {
-//   return (
-//     <section id="experience">
-//       <div className="min-h-screen md:h-screen flex bg-white items-start md:items-center justify-center relative">
-//         <hr className="absolute top-0 left-0 right-0 mx-4 border-t-2 border-gray-200" />
-
-//         <div className="poppins w-full md:w-1/2 h-auto flex flex-col pt-20 md:pt-36 pb-10 md:pb-60 px-4">
-//           <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold">
-//             <span className="before:block before:absolute ml-1 sm:ml-2 mb-4 sm:mb-6 italic before:-inset-1 before:-skew-y-3 before:bg-green-400 relative inline-block">
-//               <span className="relative text-black">EXPERIENCE.</span>
-//             </span>
-//           </p>
-
-//           {/* Pinkbyte 2 */}
-//           <div className="mt-6 sm:mt-8 flex flex-col md:flex-row justify-between border-b border-gray-300 pb-4 md:pb-2 space-y-3 md:space-y-0">
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl md:hidden">2026</span>
-//             <div className="flex flex-col">
-//               <span className="font-semibold text-lg sm:text-xl md:text-xl mb-1 sm:mb-2">
-//                 Software Developer Intern @ Pinkbyte Inc.
-//               </span>
-//               <ul className="list-disc pl-5 sm:pl-6 text-sm sm:text-base text-gray-700 space-y-1">
-//                 <li>Built the company’s first ML-based automated server control pipeline using Python, Datadog, and MySQL, automating infrastructure scale-up, scale-down, and hold decisions from live server metrics.</li>
-//                 <li>Trained a RandomForest classification model from scratch using engineered CPU, memory, and network features, achieving 95% validation accuracy across scale-up, scale-down, and hold decisions.</li>
-//                 <li>Built a real-time inference loop polling live Datadog metrics on a 2-minute cycle, normalizing time-series data and dispatching scaling decisions with sub-minute prediction latency.</li>
-//                 <li>Shipped production safeguards; cooldown periods, MySQL-backed state tracking, and a minimum 1-server availability floor, projecting $8K-$15K in annual compute savings by eliminating unnecessary infrastructure events.</li>
-//               </ul>
-//             </div>
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl hidden md:block">2026</span>
-//           </div>
-
-//           {/* Pinkbyte */}
-//           <div className="mt-6 sm:mt-8 flex flex-col md:flex-row justify-between border-b border-gray-300 pb-4 md:pb-2 space-y-3 md:space-y-0">
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl md:hidden">2025</span>
-//             <div className="flex flex-col">
-//               <span className="font-semibold text-lg sm:text-xl md:text-xl mb-1 sm:mb-2">
-//                 Software Developer Intern @ Pinkbyte Inc.
-//               </span>
-//               <ul className="list-disc pl-5 sm:pl-6 text-sm sm:text-base text-gray-700 space-y-1">
-//                 <li>Developed and deployed Terraform scripts to automate cloud server provisioning on OCI, reducing manual setup time by 85%.</li>
-//                 <li>Enhanced website backend for audit document review and built a MagSafe lock system using Raspberry Pi.</li>
-//                 <li>Developed Python scripts for MySQL & Microsoft Access, reducing processing time by 60% and saving 10+ hours/week.</li>
-//               </ul>
-//             </div>
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl hidden md:block">2025</span>
-//           </div>
-
-//           {/* EngSoc */}
-//           {/* <div className="mt-6 sm:mt-8 flex flex-col md:flex-row justify-between border-b border-gray-300 pb-4 md:pb-2 space-y-3 md:space-y-0">
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl md:hidden">2024</span>
-//             <div className="flex flex-col">
-//               <span className="font-semibold text-lg sm:text-xl md:text-xl mb-1 sm:mb-2">
-//                 Software Developer @ University of Waterloo EngSoc
-//               </span>
-//               <ul className="list-disc pl-5 sm:pl-6 text-sm sm:text-base text-gray-700 space-y-1">
-//                 <li>Implemented major website enhancements and plug-ins in WordPress.</li>
-//                 <li>Developed automation in JavaScript to streamline repetitive tasks, boosting productivity.</li>
-//                 <li>Created a website traffic tracker using Google Analytics for data-driven content optimization.</li>
-//               </ul>
-//             </div>
-//             <span className="font-semibold text-lg sm:text-xl md:text-xl hidden md:block">2024</span>
-//           </div> */}
-
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
-
-
-
-"use client";
+import { experience } from "@/lib/content";
+import Container from "./ui/Container";
+import Reveal from "./ui/Reveal";
+import SectionHeader from "./ui/SectionHeader";
+import { Plus } from "./ui/Icons";
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20">
-      <div className="min-h-screen flex bg-white items-start justify-center relative">
-        <hr className="absolute top-0 left-0 right-0 mx-4 border-t-2 border-gray-200" />
+    <Container as="section" id="experience" aria-labelledby="experience-title" className="mt-section">
+      <Reveal>
+        <SectionHeader id="experience-title" title="Experience" />
+      </Reveal>
 
-        <div className="poppins w-full md:w-1/2 flex flex-col pt-20 md:pt-36 pb-32 px-4">
-          <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold">
-            <span className="before:block before:absolute ml-1 sm:ml-2 mb-4 sm:mb-6 italic before:-inset-1 before:-skew-y-3 before:bg-green-400 relative inline-block">
-              <span className="relative text-black">EXPERIENCE.</span>
-            </span>
-          </p>
-
-          {/* Pinkbyte 2 */}
-          <div className="mt-6 sm:mt-8 flex flex-col md:flex-row justify-between border-b border-gray-300 pb-4 md:pb-2 space-y-3 md:space-y-0">
-            <span className="font-semibold text-lg sm:text-xl md:text-xl md:hidden">
-              2026
-            </span>
-
-            <div className="flex flex-col">
-              <span className="font-semibold text-lg sm:text-xl md:text-xl mb-1 sm:mb-2">
-                Software Developer Intern @ Pinkbyte Inc.
+      <ol className="border-t border-line">
+        {experience.map((job, i) => (
+          <Reveal as="li" key={`${job.company}-${job.dates}`} delay={i * 60} className="border-b border-line py-7">
+            <article className="grid grid-cols-[2.25rem_1fr] gap-x-4 sm:grid-cols-[2.25rem_1fr_auto] sm:gap-x-5">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-card font-serif text-[1.05rem] italic text-ink"
+              >
+                {job.monogram}
               </span>
 
-              <ul className="list-disc pl-5 sm:pl-6 text-sm sm:text-base text-gray-700 space-y-1">
-                <li>
-                  Built the company’s first ML-based automated server control
-                  pipeline using Python, Datadog, and MySQL, automating
-                  infrastructure scale-up, scale-down, and hold decisions from
-                  live server metrics.
-                </li>
-                <li>
-                  Trained a RandomForest classification model from scratch using
-                  engineered CPU, memory, and network features, achieving 95%
-                  validation accuracy across scale-up, scale-down, and hold
-                  decisions.
-                </li>
-                <li>
-                  Built a real-time inference loop polling live Datadog metrics
-                  on a 2-minute cycle, normalizing time-series data and
-                  dispatching scaling decisions with sub-minute prediction
-                  latency.
-                </li>
-                <li>
-                  Shipped production safeguards; cooldown periods, MySQL-backed
-                  state tracking, and a minimum 1-server availability floor,
-                  projecting $8K-$15K in annual compute savings by eliminating
-                  unnecessary infrastructure events.
-                </li>
-              </ul>
-            </div>
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-medium leading-snug text-ink">
+                  {job.company}
+                  <span className="text-ink-secondary"> — {job.role}</span>
+                </h3>
+                <p className="mt-1 font-mono text-[12px] text-ink-secondary sm:hidden">{job.dates}</p>
+                <p className="mt-2.5 max-w-[34rem] text-[15px] leading-relaxed text-ink-secondary">
+                  {job.summary}
+                </p>
 
-            <span className="font-semibold text-lg sm:text-xl md:text-xl hidden md:block">
-              2026
-            </span>
-          </div>
+                {job.details?.length > 0 && (
+                  <details className="group/details mt-3 max-w-[34rem]">
+                    <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 text-[13px] text-ink-secondary transition-colors duration-base ease-out hover:text-ink [&::-webkit-details-marker]:hidden">
+                      <Plus className="h-2.5 w-2.5 transition-transform duration-base ease-out group-open/details:rotate-45" />
+                      <span className="group-open/details:hidden">More detail</span>
+                      <span className="hidden group-open/details:inline">Less detail</span>
+                    </summary>
+                    <ul className="mt-3 space-y-2 border-l border-line pl-4 text-[14px] leading-relaxed text-ink-secondary">
+                      {job.details.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
 
-          {/* Pinkbyte */}
-          <div className="mt-6 sm:mt-8 flex flex-col md:flex-row justify-between border-b border-gray-300 pb-4 md:pb-2 space-y-3 md:space-y-0">
-            <span className="font-semibold text-lg sm:text-xl md:text-xl md:hidden">
-              2025
-            </span>
+                {job.tags?.length > 0 && (
+                  <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary">
+                    {job.tags.join(" · ")}
+                  </p>
+                )}
+              </div>
 
-            <div className="flex flex-col">
-              <span className="font-semibold text-lg sm:text-xl md:text-xl mb-1 sm:mb-2">
-                Software Developer Intern @ Pinkbyte Inc.
-              </span>
-
-              <ul className="list-disc pl-5 sm:pl-6 text-sm sm:text-base text-gray-700 space-y-1">
-                <li>
-                  Developed and deployed Terraform scripts to automate cloud
-                  server provisioning on OCI, reducing manual setup time by 85%.
-                </li>
-                <li>
-                  Enhanced website backend for audit document review and built a
-                  MagSafe lock system using Raspberry Pi.
-                </li>
-                <li>
-                  Developed Python scripts for MySQL & Microsoft Access,
-                  reducing processing time by 60% and saving 10+ hours/week.
-                </li>
-              </ul>
-            </div>
-
-            <span className="font-semibold text-lg sm:text-xl md:text-xl hidden md:block">
-              2025
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
+              <p className="hidden whitespace-nowrap pt-0.5 font-mono text-[12px] text-ink-secondary sm:block">
+                {job.dates}
+              </p>
+            </article>
+          </Reveal>
+        ))}
+      </ol>
+    </Container>
   );
 }

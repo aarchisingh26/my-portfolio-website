@@ -1,90 +1,174 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Display:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
+/* ------------------------------------------------------------------
+   Design tokens. Tailwind reads these via tailwind.config.mjs.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* colour — stored as RGB channels so Tailwind opacity modifiers (text-ink/40) work */
+  --rgb-bg: 247 247 245; /* #F7F7F5 */
+  --rgb-card: 250 250 250; /* #FAFAFA */
+  --rgb-ink: 23 23 23; /* #171717 */
+  --rgb-ink-secondary: 102 102 102; /* #666666 */
+  --rgb-ink-muted: 153 153 153; /* #999999 — decorative only; fails AA for body text */
+  --rgb-line: 231 231 229; /* #E7E7E5 */
+  --rgb-line-strong: 214 214 211;
+  --rgb-on-ink: 255 255 255;
+  --rgb-ink-hover: 51 51 51; /* solid buttons on hover */
+  --rgb-subtitle: 61 61 61;
+
+  --color-bg: rgb(var(--rgb-bg));
+  --color-card: rgb(var(--rgb-card));
+  --color-ink: rgb(var(--rgb-ink));
+  --color-line: rgb(var(--rgb-line));
+  --color-on-ink: rgb(var(--rgb-on-ink));
+
+  /* layout */
+  --content-width: 800px;
+  --gutter: 1.5rem;
+  --section-gap: 7rem;
+
+  /* shape */
+  --radius-card: 20px;
+  --radius-tile: 12px;
+
+  /* elevation */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.03), 0 10px 30px -18px rgb(0 0 0 / 0.08);
+  --shadow-card-hover: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -20px rgb(0 0 0 / 0.14);
+
+  /* motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* @media (prefers-color-scheme: dark) {
+/* Dark theme: set by the toggle (data-theme on <html>), defaulting to the OS preference. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rgb-bg: 17 17 16;
+  --rgb-card: 24 24 23;
+  --rgb-ink: 237 237 235;
+  --rgb-ink-secondary: 161 161 158;
+  --rgb-ink-muted: 110 110 108;
+  --rgb-line: 41 41 39;
+  --rgb-line-strong: 64 64 62;
+  --rgb-on-ink: 17 17 16;
+  --rgb-ink-hover: 205 205 203;
+  --rgb-subtitle: 200 200 198;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -18px rgb(0 0 0 / 0.6);
+  --shadow-card-hover: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 40px -20px rgb(0 0 0 / 0.8);
+}
+
+@media (max-width: 640px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 1.25rem;
+    --section-gap: 5rem;
   }
-} */
-
-.dm-sans {
-  font-family: 'DM Sans', sans-serif;
 }
 
-.jakarta {
-  font-family: 'Plus Jakarta Display', sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-.poppins {
-  font-family: 'Poppins', sans-serif;
+@layer components {
+  /* Arrow that nudges on hover of its parent link */
+  .link-arrow {
+    display: inline-block;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .group:hover .link-arrow,
+  .group:focus-visible .link-arrow {
+    transform: translate(2px, -2px);
+  }
+  .link-arrow--right {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .group:hover .link-arrow--right,
+  .group:focus-visible .link-arrow--right {
+    transform: translateX(3px);
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
-.icons-wrapper {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
+/* Initial-load entrance; stagger with style={{ "--delay": "120ms" }} */
+.enter {
+  animation: enter var(--duration-slow) var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
 }
 
-.icon-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+/* Scroll reveal: only hidden once JS has confirmed it can reveal it again */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
 }
 
-.icon-size {
-  width: 40px;
-  height: 40px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
-
-.icon-name {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-}
-
-.icons-wrapper-1 {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-}
-
-.icon-container-1 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.icon-size-1 {
-  width: 30px;
-  height: 30px;
-}
-
-.icon-size-2 {
-  width: 40px;
-  height: 40px;
-}
-
-.icon-size-contact {
-  width: 30px;
-  height: 30px;
-}
-
