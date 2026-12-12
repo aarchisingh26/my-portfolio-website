@@ -5,7 +5,6 @@ import { experience } from "@/lib/content";
 import Container from "./ui/Container";
 import Reveal from "./ui/Reveal";
 import SectionHeader from "./ui/SectionHeader";
-import { Plus } from "./ui/Icons";
 
 /** True when a /public asset exists at build time (logos are gitignored, so may be absent). */
 function hasPublicFile(src) {
@@ -71,24 +70,14 @@ export default function Experience() {
                   <span className="text-ink-secondary"> — {job.role}</span>
                 </h3>
                 <p className="mt-1 font-mono text-[12px] text-ink-secondary sm:hidden">{job.dates}</p>
-                <p className="mt-2.5 max-w-[34rem] text-[15px] leading-relaxed text-ink-secondary">
-                  {job.summary}
-                </p>
-
-                {job.details?.length > 0 && (
-                  <details className="group/details mt-3 max-w-[34rem]">
-                    <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 text-[13px] text-ink-secondary transition-colors duration-base ease-out hover:text-ink [&::-webkit-details-marker]:hidden">
-                      <Plus className="h-2.5 w-2.5 transition-transform duration-base ease-out group-open/details:rotate-45" />
-                      <span className="group-open/details:hidden">More detail</span>
-                      <span className="hidden group-open/details:inline">Less detail</span>
-                    </summary>
-                    <ul className="mt-3 space-y-2 border-l border-line pl-4 text-[14px] leading-relaxed text-ink-secondary">
-                      {job.details.map((d) => (
-                        <li key={d}>{d}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
+                {job.team && <p className="mt-0.5 text-[13px] text-ink-secondary">{job.team}</p>}
+                <ul className="mt-3 max-w-[36rem] space-y-2.5 text-[15px] leading-relaxed text-ink-secondary">
+                  {job.bullets.map((point) => (
+                    <li key={point} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-ink-muted">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
 
                 {job.tags?.length > 0 && (
                   <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary">
