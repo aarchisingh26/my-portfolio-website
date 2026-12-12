@@ -12,9 +12,16 @@ function ProjectCard({ project }) {
   return (
     <article className="group relative flex h-full min-h-[22rem] flex-col rounded-card border border-line bg-card p-6 shadow-card transition-[transform,box-shadow,border-color] duration-base ease-out hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card-hover sm:p-7">
       <div className="flex items-start justify-between gap-4">
-        <h3 className="text-[13px] font-medium uppercase leading-snug tracking-[0.02em] text-ink">
-          {project.name}
-        </h3>
+        <div>
+          <h3 className="text-[13px] font-medium uppercase leading-snug tracking-[0.02em] text-ink">
+            {project.name}
+          </h3>
+          {(project.subtitle || project.status) && (
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary">
+              {[project.subtitle, project.status].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
         {/* The arrow is the card's primary link; its ::after stretches over the whole card. */}
         <a
           href={project.href}
@@ -55,7 +62,7 @@ export default function Projects() {
       <Reveal>
         <SectionHeader
           id="projects-title"
-          title="Selected projects"
+          title="Selected Projects"
           action={
             <PillLink href={site.links.githubRepos} external arrow>
               View all projects

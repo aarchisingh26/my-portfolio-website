@@ -1,6 +1,7 @@
 /**
  * Monochrome technical sketches for project cards. Each sketch shows what the
- * project does, not a logo. All strokes use currentColor.
+ * project does, not a logo. All strokes use currentColor; output is deterministic
+ * so server and client render identically.
  */
 
 const common = {
@@ -10,164 +11,142 @@ const common = {
   className: "h-full w-full",
 };
 
-/** Cosine similarity: a query vector and its nearest neighbours in feature space. */
-function Similarity() {
-  const ox = 46;
-  const oy = 128;
-  const vectors = [
-    [258, 40, 0.18],
-    [232, 22, 0.18],
-    [270, 86, 0.18],
-    [176, 18, 0.18],
+const mono = { className: "font-mono", fontSize: 7, letterSpacing: 0.6, fill: "currentColor", fillOpacity: 0.5 };
+
+/**
+ * KueueLite: a workload queue (with a gang-scheduled group) admitted onto nodes,
+ * whose CPU / memory / GPU bars are shared by two tenants; one block is preempted.
+ */
+function Scheduler() {
+  const queue = [
+    { y: 28, w: 44 },
+    { y: 44, w: 30, gang: true },
+    { y: 60, w: 30, gang: true },
+    { y: 76, w: 52 },
+    { y: 92, w: 24 },
+    { y: 108, w: 38 },
   ];
-  const dots = [
-    [210, 60], [228, 70], [198, 42], [246, 102], [160, 50], [262, 58], [150, 30], [188, 88],
-    [120, 46], [220, 110], [240, 34],
+  // per node: [cpu, mem, gpu] as [tenantA, tenantB] fractions of capacity
+  const nodes = [
+    [[0.45, 0.3], [0.35, 0.4], [0.6, 0.2]],
+    [[0.25, 0.5], [0.5, 0.25], [0.3, 0.55]],
+    [[0.55, 0.15], [0.3, 0.3], [0.4, 0.35]],
   ];
+  const top = 26;
+  const h = 92;
   return (
     <svg {...common}>
-      <path d={`M${ox} 14V${oy}H290`} stroke="currentColor" strokeOpacity=".22" />
-      {dots.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="currentColor" fillOpacity=".28" />
+      {/* queue */}
+      <text x="16" y="18" {...mono}>QUEUE</text>
+      {queue.map((q) => (
+        <rect key={q.y} x="16" y={q.y} width={q.w} height="10" rx="2" stroke="currentColor" strokeOpacity={q.gang ? 0.9 : 0.35} fill="currentColor" fillOpacity={q.gang ? 0.12 : 0} />
       ))}
-      {vectors.map(([x, y, o]) => (
-        <path key={`${x}-${y}`} d={`M${ox} ${oy}L${x} ${y}`} stroke="currentColor" strokeOpacity={o} />
-      ))}
-      {/* query and best match */}
-      <path d={`M${ox} ${oy}L244 52`} stroke="currentColor" strokeWidth="1.4" />
-      <path d={`M${ox} ${oy}L250 72`} stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 3" />
-      <circle cx="244" cy="52" r="3" fill="currentColor" />
-      <circle cx="250" cy="72" r="3" fill="var(--color-card)" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M132.8 104.2A90 90 0 00130 96" stroke="currentColor" strokeOpacity=".6" />
-      <text x="138" y="106" fill="currentColor" fillOpacity=".6" className="font-serif" fontSize="13" fontStyle="italic">
-        θ
-      </text>
-      <text x="214" y="142" fill="currentColor" fillOpacity=".45" className="font-mono" fontSize="8" letterSpacing=".6">
-        cos θ = 0.94
-      </text>
+      <path d="M52 44h4v26h-4" stroke="currentColor" strokeOpacity=".6" />
+      <text x="60" y="60" {...mono}>gang</text>
+
+      {/* admission */}
+      <path d="M84 72h22" stroke="currentColor" strokeOpacity=".5" />
+      <path d="M102 68.5l4 3.5-4 3.5" stroke="currentColor" strokeOpacity=".5" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* nodes */}
+      {nodes.map((bars, n) => {
+        const x = 120 + n * 58;
+        return (
+          <g key={n}>
+            <rect x={x} y={top - 6} width="48" height={h + 12} rx="6" stroke="currentColor" strokeOpacity=".3" />
+            {bars.map(([a, b], i) => {
+              const bx = x + 7 + i * 13;
+              const base = top + h;
+              const preempt = n === 2 && i === 2;
+              return (
+                <g key={i}>
+                  <rect x={bx} y={top} width="8" height={h} rx="1.5" stroke="currentColor" strokeOpacity=".15" />
+                  <rect x={bx} y={base - a * h} width="8" height={a * h} rx="1.5" fill="currentColor" fillOpacity=".75" />
+                  <rect
+                    x={bx}
+                    y={base - (a + b) * h}
+                    width="8"
+                    height={b * h - 1.5}
+                    rx="1.5"
+                    fill="currentColor"
+                    fillOpacity={preempt ? 0 : 0.2}
+                    stroke={preempt ? "currentColor" : "none"}
+                    strokeDasharray="2 2"
+                    strokeOpacity=".7"
+                  />
+                </g>
+              );
+            })}
+            <text x={x + 24} y={top + h + 18} textAnchor="middle" {...mono}>{`node-${n + 1}`}</text>
+          </g>
+        );
+      })}
+      <text x="16" y="138" {...mono}>DRF · cpu / mem / gpu</text>
     </svg>
   );
 }
 
-/** OCR: a label with detected ingredient tokens boxed and a scan line passing over it. */
-function Scanner() {
-  const rows = [
-    [[0, 34], [40, 52], [98, 26]],
-    [[0, 58], [64, 30], [100, 22]],
-    [[0, 24], [30, 46], [82, 40]],
-    [[0, 44], [50, 36], [92, 30]],
-    [[0, 30], [36, 60]],
-  ];
-  const boxed = new Set(["0-1", "1-0", "3-1"]);
-  const left = 92;
-  return (
-    <svg {...common}>
-      <g transform="translate(-26 0)">
-      <rect x="78" y="10" width="144" height="130" rx="10" stroke="currentColor" strokeOpacity=".28" />
-      <path d="M92 26h46" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeOpacity=".7" />
-      {rows.map((row, r) =>
-        row.map(([x, w], c) => {
-          const y = 48 + r * 17;
-          const key = `${r}-${c}`;
-          return (
-            <g key={key}>
-              <path
-                d={`M${left + x} ${y}h${w}`}
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeOpacity={boxed.has(key) ? 0.75 : 0.2}
-              />
-              {boxed.has(key) && (
-                <rect
-                  x={left + x - 4}
-                  y={y - 6}
-                  width={w + 8}
-                  height="12"
-                  rx="2"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-              )}
-            </g>
-          );
-        })
-      )}
-      <path d="M62 82H238" stroke="currentColor" strokeWidth="1" strokeDasharray="1 3" strokeOpacity=".55" />
-      <path d="M62 78v8M238 78v8" stroke="currentColor" strokeOpacity=".55" />
-      <text x="244" y="50" fill="currentColor" fillOpacity=".45" className="font-mono" fontSize="8">+ niacinamide</text>
-      <text x="244" y="67" fill="currentColor" fillOpacity=".45" className="font-mono" fontSize="8">– fragrance</text>
-      </g>
-    </svg>
-  );
+/** Deterministic pseudo-random generator (LCG) so paths are identical on every render. */
+function lcg(seed) {
+  let s = seed;
+  return () => {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    return s / 4294967296;
+  };
 }
 
-/** Weighted grades: assessment bars sized by weight, with the running average traced over them. */
-function Weights() {
-  const items = [
-    [0.08, 0.82],
-    [0.12, 0.74],
-    [0.1, 0.9],
-    [0.25, 0.78],
-    [0.15, 0.88],
-    [0.3, 0.84],
-  ];
-  const x0 = 34;
-  const width = 232;
-  const base = 128;
-  const height = 100;
-  let x = x0;
-  let sumW = 0;
-  let sumWS = 0;
-  const bars = [];
-  const avg = [];
-  items.forEach(([w, s], i) => {
-    const bw = w * width;
-    bars.push({ x, w: bw - 4, h: s * height, key: i });
-    sumW += w;
-    sumWS += w * s;
-    avg.push([x + bw - 2, base - (sumWS / sumW) * height]);
-    x += bw;
+/** Approximate standard normal from uniforms (sum of 4, centred). */
+function normal(rand) {
+  return (rand() + rand() + rand() + rand() - 2) * 1.7;
+}
+
+const MC = (() => {
+  const rand = lcg(7);
+  const x0 = 24;
+  const x1 = 214;
+  const y0 = 76;
+  const steps = 36;
+  const paths = Array.from({ length: 16 }, () => {
+    let y = y0;
+    const pts = [[x0, y]];
+    for (let i = 1; i <= steps; i++) {
+      y = Math.min(134, Math.max(16, y + normal(rand) * 3.4));
+      pts.push([x0 + ((x1 - x0) * i) / steps, y]);
+    }
+    return pts;
   });
+  return { paths, x0, x1, y0 };
+})();
+
+/** QuantKernel: Monte Carlo price paths and the terminal distribution with its VaR tail. */
+function MonteCarlo() {
+  const { paths, x0, x1, y0 } = MC;
+  const toD = (pts) => `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}`;
+  const dx = 226;
+  const pdf = (y) => dx + 52 * Math.exp(-(((y - y0) / 21) ** 2) / 2);
+  const ys = Array.from({ length: 57 }, (_, i) => 18 + i * 2);
+  const varY = y0 + 1.645 * 21;
+  const curve = `M${ys.map((y) => `${pdf(y).toFixed(1)} ${y}`).join("L")}`;
+  const tailYs = ys.filter((y) => y >= varY);
+  const tail = `M${dx} ${varY}L${tailYs.map((y) => `${pdf(y).toFixed(1)} ${y}`).join("L")}L${dx} ${tailYs[tailYs.length - 1]}Z`;
   return (
     <svg {...common}>
-      <path d={`M${x0 - 6} ${base}H${x0 + width + 6}`} stroke="currentColor" strokeOpacity=".3" />
-      <path d={`M${x0 - 6} ${base - 0.8 * height}H${x0 + width + 6}`} stroke="currentColor" strokeOpacity=".2" strokeDasharray="2 4" />
-      {bars.map((b) => (
-        <rect key={b.key} x={b.x} y={base - b.h} width={b.w} height={b.h} rx="3" fill="currentColor" fillOpacity=".07" stroke="currentColor" strokeOpacity=".22" />
+      <path d={`M${x0} 14V136H${x1}`} stroke="currentColor" strokeOpacity=".2" />
+      {paths.map((pts, i) => (
+        <path key={i} d={toD(pts)} stroke="currentColor" strokeOpacity={i === 3 ? 1 : 0.18} strokeWidth={i === 3 ? 1.3 : 1} />
       ))}
-      <path d={`M${avg.map((p) => p.join(" ")).join("L")}`} stroke="currentColor" strokeWidth="1.4" />
-      {avg.map(([ax, ay], i) => (
-        <circle key={i} cx={ax} cy={ay} r={i === avg.length - 1 ? 3 : 2} fill={i === avg.length - 1 ? "currentColor" : "var(--color-card)"} stroke="currentColor" strokeWidth="1.2" />
-      ))}
-      <text x={x0 - 6} y="140" fill="currentColor" fillOpacity=".45" className="font-mono" fontSize="8">weight →</text>
-      <text x="236" y={avg[avg.length - 1][1] - 8} fill="currentColor" fillOpacity=".55" className="font-mono" fontSize="8">avg</text>
+      <path d={`M${dx} 16V136`} stroke="currentColor" strokeOpacity=".25" />
+      <path d={tail} fill="currentColor" fillOpacity=".25" />
+      <path d={curve} stroke="currentColor" strokeWidth="1.2" />
+      <path d={`M${dx} ${varY}H${dx + 56}`} stroke="currentColor" strokeDasharray="2 2" strokeOpacity=".7" />
+      <text x={dx + 18} y={varY + 12} {...mono}>VaR 95%</text>
+      <text x={x0 + 4} y="146" {...mono}>t →</text>
+      <text x={x0 + 4} y="22" {...mono}>S(t)</text>
     </svg>
   );
 }
 
-/** Smart mirror: the mirror frame with its widgets — clock, weather, headlines, now playing. */
-function Mirror() {
-  return (
-    <svg {...common}>
-      <rect x="96" y="6" width="108" height="138" rx="54" stroke="currentColor" strokeOpacity=".3" />
-      <rect x="102" y="12" width="96" height="126" rx="48" stroke="currentColor" strokeOpacity=".12" />
-      <text x="150" y="52" textAnchor="middle" fill="currentColor" className="font-serif" fontSize="22" fontStyle="italic">
-        7:30
-      </text>
-      <text x="150" y="64" textAnchor="middle" fill="currentColor" fillOpacity=".45" className="font-mono" fontSize="6" letterSpacing=".8">
-        ALARM · 4°C
-      </text>
-      <path d="M126 80h48M126 88h38M126 96h44" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" strokeLinecap="round" />
-      <path d="M128 114h44" stroke="currentColor" strokeOpacity=".2" strokeWidth="2" strokeLinecap="round" />
-      <path d="M128 114h26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M146 121.5l5 3-5 3z" fill="currentColor" fillOpacity=".6" />
-      <path d="M40 75h44M216 75h44" stroke="currentColor" strokeOpacity=".15" strokeDasharray="2 4" />
-    </svg>
-  );
-}
-
-const sketches = { similarity: Similarity, scanner: Scanner, weights: Weights, mirror: Mirror };
+const sketches = { scheduler: Scheduler, montecarlo: MonteCarlo };
 
 export default function ProjectIllustration({ name }) {
   const Sketch = sketches[name];
