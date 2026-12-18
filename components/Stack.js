@@ -1,55 +1,12 @@
-import { SiAmazonwebservices, SiBitbucket, SiC, SiConfluence, SiCplusplus, SiCss3, SiDatadog, SiDocker, SiExpress, SiFastapi, SiFlask, SiGit, SiGithub, SiGithubactions, SiGnubash, SiGo, SiGooglecloud, SiHtml5, SiJavascript, SiJira, SiJson, SiKubernetes, SiLinux, SiMysql, SiNodedotjs, SiNumpy, SiOracle, SiPandas, SiPostgresql, SiPostman, SiPython, SiRacket, SiReact, SiScikitlearn, SiScipy, SiTerraform, SiTypescript } from "react-icons/si";
-import { TbBrandPowershell, TbSql } from "react-icons/tb";
-import { VscAzure, VscVscode } from "react-icons/vsc";
-import { skillIcons, stack, stackCollapseFrom } from "@/lib/content";
-import { Plus } from "./ui/Icons";
+import { SiAmazonwebservices, SiC, SiCplusplus, SiDatadog, SiDocker, SiFastapi, SiGithubactions, SiGnubash, SiGo, SiGooglecloud, SiKubernetes, SiMysql, SiNodedotjs, SiNumpy, SiOracle, SiPandas, SiPostgresql, SiPython, SiReact, SiScikitlearn, SiScipy, SiTerraform, SiTypescript } from "react-icons/si";
+import { TbSql } from "react-icons/tb";
+import { VscAzure } from "react-icons/vsc";
+import { skillIcons, stack } from "@/lib/content";
 import Container from "./ui/Container";
 import Reveal from "./ui/Reveal";
 import SectionHeader from "./ui/SectionHeader";
 
-const icons = {
-  SiAmazonwebservices,
-  SiBitbucket,
-  SiC,
-  SiConfluence,
-  SiCplusplus,
-  SiCss3,
-  SiDatadog,
-  SiDocker,
-  SiExpress,
-  SiFastapi,
-  SiFlask,
-  SiGit,
-  SiGithub,
-  SiGithubactions,
-  SiGnubash,
-  SiGo,
-  SiGooglecloud,
-  SiHtml5,
-  SiJavascript,
-  SiJira,
-  SiJson,
-  SiKubernetes,
-  SiLinux,
-  SiMysql,
-  SiNodedotjs,
-  SiNumpy,
-  SiOracle,
-  SiPandas,
-  SiPostgresql,
-  SiPostman,
-  SiPython,
-  SiRacket,
-  SiReact,
-  SiScikitlearn,
-  SiScipy,
-  SiTerraform,
-  SiTypescript,
-  TbBrandPowershell,
-  TbSql,
-  VscAzure,
-  VscVscode,
-};
+const icons = { SiAmazonwebservices, SiC, SiCplusplus, SiDatadog, SiDocker, SiFastapi, SiGithubactions, SiGnubash, SiGo, SiGooglecloud, SiKubernetes, SiMysql, SiNodedotjs, SiNumpy, SiOracle, SiPandas, SiPostgresql, SiPython, SiReact, SiScikitlearn, SiScipy, SiTerraform, SiTypescript, TbSql, VscAzure };
 
 /**
  * One row per category: a dot-separated line of skills. Tools carry their logo
@@ -95,11 +52,6 @@ function CategoryRow({ group }) {
 }
 
 export default function Stack() {
-  // Categories from `stackCollapseFrom` onward sit behind a "View More Skills" toggle.
-  const split = stack.findIndex((g) => g.category === stackCollapseFrom);
-  const visible = split === -1 ? stack : stack.slice(0, split);
-  const more = split === -1 ? [] : stack.slice(split);
-
   return (
     <Container as="section" id="stack" aria-labelledby="stack-title" className="mt-section">
       <Reveal>
@@ -107,31 +59,12 @@ export default function Stack() {
       </Reveal>
 
       <dl className="border-t border-line">
-        {visible.map((group) => (
+        {stack.map((group) => (
           <Reveal key={group.category} className={rowClass}>
             <CategoryRow group={group} />
           </Reveal>
         ))}
       </dl>
-
-      {more.length > 0 && (
-        <details className="group/more">
-          <summary className="flex cursor-pointer list-none justify-center py-6 [&::-webkit-details-marker]:hidden">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-[13px] font-medium text-ink-secondary transition-colors duration-base ease-out hover:border-line-strong hover:text-ink">
-              <Plus className="h-2.5 w-2.5 transition-transform duration-base ease-out group-open/more:rotate-45" />
-              <span className="group-open/more:hidden">View More Skills</span>
-              <span className="hidden group-open/more:inline">View Fewer Skills</span>
-            </span>
-          </summary>
-          <dl className="border-t border-line">
-            {more.map((group) => (
-              <div key={group.category} className={rowClass}>
-                <CategoryRow group={group} />
-              </div>
-            ))}
-          </dl>
-        </details>
-      )}
     </Container>
   );
 }
